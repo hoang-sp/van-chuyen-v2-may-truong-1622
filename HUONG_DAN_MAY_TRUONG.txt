@@ -1,0 +1,69 @@
+﻿HƯỚNG DẪN MANG VAN_CHUYEN_V2 SANG MÁY TRƯỜNG
+Ngày đóng gói: 15/12/2026
+
+1. CHUẨN BỊ
+- Dùng XAMPP có PHP 8.2 hoặc mới hơn, MySQL/MariaDB và extension pdo_mysql.
+- Giải nén toàn bộ ZIP trước; không mở PHP trực tiếp bên trong ZIP.
+- Chép thư mục van_chuyen_v2 vào htdocs của XAMPP trên máy trường.
+  Ví dụ: C:\xampp\htdocs\van_chuyen_v2\index.php phải tồn tại.
+  Nếu XAMPP nằm ở D:\xampp thì dùng D:\xampp\htdocs.
+- Giữ ĐÚNG tên thư mục van_chuyen_v2. Không đổi thành tên mình hoặc
+  van_chuyen_v2_may_truong; không để lồng van_chuyen_v2\van_chuyen_v2.
+  Tên thư mục giải nén bên ngoài có thể đổi tùy ý.
+
+2. NHẬP DỮ LIỆU
+- Trong XAMPP Control Panel, Start Apache và MySQL.
+- Mở http://localhost/phpmyadmin/.
+- Tạo database TRỐNG tên van_chuyen_v2, collation utf8mb4_unicode_ci.
+- Chọn database đó, bấm Import/Nhập, chọn van_chuyen_v2.sql nằm cạnh
+  file hướng dẫn này, bấm Go/Thực hiện. Không cần sửa tên file SQL.
+- Đây là bản xuất mới từ database đang chạy, gồm 13 bảng, 10 tài khoản,
+  25 đơn hàng tại thời điểm đóng gói. Không chạy thêm seed.php, migration
+  hoặc SQL cũ trong thư mục database sau khi đã nhập file này.
+- Nếu máy trường đã có database van_chuyen_v2 có dữ liệu, hãy tạo một
+  database trống tên khác (ví dụ van_chuyen_baocao), nhập SQL vào đó và
+  sửa giá trị database trong includes/cau_hinh.php cho khớp. File SQL
+  đi kèm không ép tên database và không có lệnh DROP TABLE.
+
+3. NHỮNG CHỖ CẦN SỬA TRÊN MÁY TRƯỜNG
+Mở van_chuyen_v2\includes\cau_hinh.php bằng VS Code hoặc Notepad.
+Mặc định XAMPP thường dùng được ngay, KHÔNG cần sửa.
+- host: 127.0.0.1. Chỉ đổi nếu MySQL chạy ở địa chỉ khác.
+- port: 3306. Đổi nếu MySQL máy trường dùng cổng khác, ví dụ 3307.
+- database: van_chuyen_v2. Đổi nếu bạn tạo database tên khác ở bước 2.
+- username: root. Đổi nếu máy trường cấp tài khoản MySQL khác.
+- password: chuỗi rỗng ''. Điền mật khẩu MySQL của máy trường nếu có.
+Đây là tài khoản MySQL, không phải tài khoản đăng nhập website.
+Lưu file dạng UTF-8; giữ dấu nháy và dấu phẩy có sẵn trong PHP.
+KHÔNG cần sửa tên máy, tên Windows, tên font, đường dẫn ổ đĩa trong code.
+
+4. MỞ VÀ KIỂM TRA
+- Mở http://localhost/van_chuyen_v2/kiem_tra.php và xử lý các dòng CẦN SỬA.
+- Sau đó mở http://localhost/van_chuyen_v2/.
+- Nếu Apache dùng cổng 8080, thay địa chỉ bằng
+  http://localhost:8080/van_chuyen_v2/ và
+  http://localhost:8080/phpmyadmin/. Không phải sửa link trong code.
+- Không nhấp đúp index.php, không dùng VS Code Live Server để chạy PHP.
+- Nếu đang dùng bản cũ cùng địa chỉ, nhấn Ctrl+F5, đăng xuất và đăng nhập lại.
+- Đăng nhập thử, mở danh sách đơn, trang tạo đơn và menu trước buổi báo cáo.
+
+5. TÀI KHOẢN ĐÃ KIỂM TRA
+- Quản trị viên: 0901000001 / mật khẩu 123456.
+- Khách hàng:    0901000002 / mật khẩu 123456.
+- Shipper:       0901000004 / mật khẩu 123456.
+
+6. FONT VÀ INTERNET
+- Đã đóng gói Noto Sans gồm tiếng Việt, các độ đậm 400–800; giữ nguyên
+  toàn bộ assets, đặc biệt assets/vendor/noto-sans và bootstrap-icons/fonts.
+- Không cần cài font vào Windows và không cần mạng để tải giao diện.
+- Nền bản đồ OpenStreetMap và chỉ đường Google Maps vẫn cần Internet.
+  Khi không tải được nền, website có thông báo; danh sách địa chỉ vẫn dùng được.
+- Đã thử chặn tài nguyên Internet: font tải được, đăng nhập ba vai trò được,
+  trang chủ không tràn ngang ở màn hình 1440px và 390px, không lỗi JavaScript.
+- File SQL đã được nhập thử vào database riêng và đối chiếu số bản ghi từng bảng.
+  Database dùng thử đã được xóa; database gốc được giữ nguyên.
+
+7. LƯU Ý SAU KHI CẬP NHẬT DỮ LIỆU
+- Gói ZIP là ảnh chụp dữ liệu tại lúc đóng gói. Nếu bạn sửa dữ liệu sau đó,
+  hãy xuất SQL mới từ database đang dùng để mang theo.
+- File SHA256SUMS.txt giúp kiểm tra các tệp trong gói có bị thay đổi khi sao chép.
